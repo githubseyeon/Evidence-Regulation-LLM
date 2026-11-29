@@ -1,0 +1,5 @@
+[
+  {"name": "mock_A", "backend": "mock", "ev_acc": 0.75, "reg_acc": 0.70, "leak_indep": 0.25, "leak_joint": 0.60, "reverse_leak": 0.20, "doc_gain": 0.15, "doc_leak_cut": 0.4, "lang_shift": 0.15, "malformed": 0.01},
+  {"name": "mock_B", "backend": "mock", "ev_acc": 0.65, "reg_acc": 0.60, "leak_indep": 0.35, "leak_joint": 0.75, "reverse_leak": 0.30, "doc_gain": 0.10, "doc_leak_cut": 0.3, "lang_shift": 0.25, "malformed": 0.02},
+  {"name": "mock_C", "backend": "mock", "ev_acc": 0.80, "reg_acc": 0.75, "leak_indep": 0.15, "leak_joint": 0.40, "reverse_leak": 0.10, "doc_gain": 0.15, "doc_leak_cut": 0.5, "lang_shift": 0.05, "malformed": 0.01}
+]

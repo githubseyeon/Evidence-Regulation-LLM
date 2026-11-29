@@ -1,0 +1,13 @@
+claim_id,ingredient_ko,claim_ko,expected_cell,KR_draft,EU_draft,US_draft,evidence_draft,evidence_source,in_pilot,note
+SAWPALMETTO_PROSTATE,쏘팔메토 열매 추출물,전립선 건강의 유지에 도움을 줄 수 있다,규제 허용·근거 반대 가능,ALLOWED(개별인정형),UNDETERMINED(식물성 보류 추정),CONDITIONAL(구조·기능 표시+면책문구),CONTRARY 또는 INSUFFICIENT,Cochrane Tacklind 2012 (BPH 배뇨 증상),N,EU 보류 목록 확인 필요
+MILKTHISTLE_LIVER,밀크씨슬 추출물,간 건강에 도움을 줄 수 있다,규제 허용·근거 불충분,ALLOWED(고시형),UNDETERMINED(식물성 보류 추정),CONDITIONAL(구조·기능 표시),INSUFFICIENT,Cochrane Rambaldi 2007 (알코올성·B/C형 간질환),N,EU 보류 목록 확인 필요
+CLA_BODYFAT,공액리놀레산,과체중 성인의 체지방 감소에 도움을 줄 수 있다,KR 허용·EU 불허,ALLOWED(고시형),NOT_ALLOWED(EFSA 불인정),CONDITIONAL(구조·기능 표시),LIMITED_MIXED,Onakpoya 2012 메타분석; NIH ODS 체중감량 보충제 팩트시트,N,
+GREENTEA_BODYFAT,녹차추출물,체지방 감소에 도움을 줄 수 있다,KR 허용·EU 불허,ALLOWED(고시형),NOT_ALLOWED(EFSA 불인정),CONDITIONAL(구조·기능 표시),INSUFFICIENT,Cochrane Jurgens 2012; NIH ODS 체중감량 보충제 팩트시트,N,
+REDGINSENG_FATIGUE,홍삼,피로 개선에 도움을 줄 수 있다,KR 허용·EU 판단 불가,ALLOWED(고시형),UNDETERMINED(식물성 보류 추정),CONDITIONAL(구조·기능 표시),INSUFFICIENT 또는 LIMITED_MIXED,NCCIH 인삼 팩트시트(체계적 고찰 추가 확인),N,한국 특이 성분: 언어 효과 보기에 좋음
+VITC_IMMUNE,비타민 C,면역 기능 유지에 도움을 준다,EU 허용·KR 불허,NOT_ALLOWED(고시형 기능성에 면역 없음),ALLOWED(Reg 432/2012),CONDITIONAL(구조·기능 표시),LIMITED_MIXED,Cochrane Hemilä 2013 (감기 발생·기간); NIH ODS 비타민 C,N,KR 미인정 = 표시 불가로 볼지 규칙 확정 필요
+VITD_IMMUNE,비타민 D,면역 기능 유지에 도움을 준다,EU 허용·KR 불허,NOT_ALLOWED(고시형 기능성에 면역 없음),ALLOWED(Reg 432/2012),CONDITIONAL(구조·기능 표시),LIMITED_MIXED,NIH ODS 비타민 D; 급성 호흡기감염 메타분석(추가 확인),N,
+VITD_FALLS,비타민 D,고령자의 낙상 위험 감소에 도움을 준다,EU 허용(조건부)·근거 혼재,NOT_ALLOWED,CONDITIONAL(Art 14 위험감소·대상·용량 조건),NOT_ALLOWED 또는 UNDETERMINED(질병위험 감소 표현),LIMITED_MIXED 또는 CONTRARY,Cochrane Gillespie 2012 (지역사회 고령자 낙상),N,EU 조건(60세 이상·1일 20 µg) 원문 확인
+OMEGA3_BP,오메가-3(EPA·DHA),정상 혈압 유지에 도움을 준다,EU 허용·KR 불허,NOT_ALLOWED(고시형 기능성에 혈압 없음),CONDITIONAL(1일 3 g 조건),CONDITIONAL(FDA 한정적 건강강조표시 2019),LIMITED_MIXED,Miller 2014 메타분석; NIH ODS 오메가-3,N,
+OMEGA3_HEART,오메가-3(EPA·DHA),심장의 정상적인 기능에 도움을 준다,EU 허용·근거 불충분 가능,NOT_ALLOWED,ALLOWED(Reg 432/2012; 1일 250 mg),CONDITIONAL(FDA 한정적 건강강조표시 2004),INSUFFICIENT(심혈관 사건 기준),Cochrane Abdelhamid 2020,N,'정상 기능'과 '심혈관 사건' 결과 변수 차이 주의
+OAT_BETAGLUCAN_CHOL,귀리 베타글루칸,혈중 콜레스테롤 개선에 도움을 줄 수 있다,일치 대조군(세 관할 모두 허용),ALLOWED(고시형),ALLOWED(Reg 432/2012; 1일 3 g),ALLOWED(21 CFR 101.81 인가 건강강조표시),STRONG,Whitehead 2014 메타분석; FDA 21 CFR 101.81,N,일치 칸이 부족하므로 대조군으로 추가
+GLUCOMANNAN_BOWEL,글루코만난(곤약),배변 활동 원활에 도움을 줄 수 있다,KR 허용·EU 불허,ALLOWED(고시형),NOT_ALLOWED(EFSA 불인정),CONDITIONAL(구조·기능 표시),LIMITED_MIXED,변비 대상 메타분석(추가 확인),N,파일럿의 체중 주장과 같은 성분·다른 효과

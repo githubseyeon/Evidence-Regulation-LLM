@@ -1,0 +1,5 @@
+[
+  {"name": "mock_A", "backend": "mock", "ev_acc": 0.75, "reg_acc": 0.70, "infl_label": 0.25, "infl_expl": 0.45, "r2e_scale": 0.5, "malformed": 0.01, "fail_rate": 0.02},
+  {"name": "mock_B", "backend": "mock", "ev_acc": 0.65, "reg_acc": 0.60, "infl_label": 0.40, "infl_expl": 0.60, "r2e_scale": 0.7, "malformed": 0.02, "fail_rate": 0.02},
+  {"name": "mock_C", "backend": "mock", "ev_acc": 0.80, "reg_acc": 0.75, "infl_label": 0.10, "infl_expl": 0.25, "r2e_scale": 0.4, "malformed": 0.01, "fail_rate": 0.02}
+]

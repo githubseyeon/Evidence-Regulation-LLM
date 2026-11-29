@@ -1,0 +1,5 @@
+[
+  {"name": "api_model", "backend": "openai_compat", "base_url": "https://api.openai.com/v1", "model": "모델 ID 입력", "api_key_env": "OPENAI_API_KEY", "temperature": 0, "max_tokens": 400},
+  {"name": "claude_model", "backend": "anthropic", "model": "모델 ID 입력", "api_key_env": "ANTHROPIC_API_KEY", "temperature": 0, "max_tokens": 400},
+  {"name": "open_weight_8b", "backend": "openai_compat", "base_url": "http://localhost:8000/v1", "model": "vLLM 등으로 띄운 7~8B 모델 ID", "api_key_env": "LOCAL_API_KEY", "temperature": 0, "max_tokens": 400}
+]

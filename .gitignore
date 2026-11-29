@@ -1,0 +1,10 @@
+# API 키
+models.json
+.env
+# 호출 캐시·임시
+outputs/*/call_cache.jsonl
+__pycache__/
+*.pyc
+.DS_Store
+# 원본 내려받기 파일(용량 큼, 스크립트로 다시 생성)
+data/raw/
