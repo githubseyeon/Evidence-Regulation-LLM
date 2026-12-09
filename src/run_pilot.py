@@ -22,6 +22,7 @@ import os
 import random
 import sys
 import time
+import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -40,34 +41,55 @@ class CallFailed(Exception):
 
 
 # ---------------------------------------------------------------- backends
+def _post(url, body, headers, timeout):
+    req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return json.loads(r.read())
+    except urllib.error.HTTPError as e:  # 400 등: 서버가 준 오류 내용을 그대로 보여 준다
+        raise RuntimeError(f"HTTP {e.code}: {e.read().decode('utf-8', 'ignore')[:300]}") from None
+
+
+def _gen_params(cfg, body, default_tokens=None):
+    """temperature가 null이면 보내지 않는다(추론형 모델 대응).
+    token_param: 최신 OpenAI 추론형 모델은 'max_completion_tokens'를 쓴다.
+    extra: 공급자별 추가 인자(예: reasoning_effort)를 그대로 넣는다."""
+    if cfg.get("temperature", 0) is not None:
+        body["temperature"] = cfg.get("temperature", 0)
+    mt = cfg.get("max_tokens", default_tokens)
+    if mt:
+        body[cfg.get("token_param", "max_tokens")] = mt
+    body.update(cfg.get("extra", {}))
+    return body
+
+
 def call_openai_compat(cfg, messages):
     url = cfg["base_url"].rstrip("/") + "/chat/completions"
-    body = {"model": cfg["model"], "messages": messages, "temperature": cfg.get("temperature", 0)}
-    if cfg.get("max_tokens"):
-        body["max_tokens"] = cfg["max_tokens"]
-    req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={
-        "Content-Type": "application/json",
-        "Authorization": f"Bearer {os.environ[cfg['api_key_env']]}",
-    })
-    with urllib.request.urlopen(req, timeout=cfg.get("timeout", 120)) as r:
-        data = json.loads(r.read())
-    return data["choices"][0]["message"]["content"], data.get("model", cfg["model"])
+    body = _gen_params(cfg, {"model": cfg["model"], "messages": messages})
+    data = _post(url, body, {"Content-Type": "application/json",
+                             "Authorization": f"Bearer {os.environ[cfg['api_key_env']]}"}, cfg.get("timeout", 120))
+    ch = data["choices"][0]
+    content = (ch.get("message") or {}).get("content")
+    if not content:  # 추론에 토큰을 다 써서 답이 비면 실패로 보고 다시 시도하게 한다
+        raise RuntimeError(f"빈 응답(finish_reason={ch.get('finish_reason')}). max_tokens를 늘리거나 추론 강도를 낮추세요")
+    return content, data.get("model", cfg["model"])
 
 
 def call_anthropic(cfg, messages):
     system = "\n".join(m["content"] for m in messages if m["role"] == "system")
     msgs = [m for m in messages if m["role"] != "system"]
-    body = {"model": cfg["model"], "max_tokens": cfg.get("max_tokens", 400), "temperature": cfg.get("temperature", 0),
-            "system": system, "messages": msgs}
-    req = urllib.request.Request(cfg.get("base_url", "https://api.anthropic.com/v1").rstrip("/") + "/messages",
-                                 data=json.dumps(body).encode(), headers={
-                                     "Content-Type": "application/json",
-                                     "x-api-key": os.environ[cfg["api_key_env"]],
-                                     "anthropic-version": "2023-06-01",
-                                 })
-    with urllib.request.urlopen(req, timeout=cfg.get("timeout", 120)) as r:
-        data = json.loads(r.read())
-    return "".join(b.get("text", "") for b in data["content"]), data.get("model", cfg["model"])
+    body = {"model": cfg["model"], "messages": msgs}
+    if system:
+        body["system"] = system
+    body = _gen_params(cfg, body, default_tokens=400)
+    body["max_tokens"] = body.pop(cfg.get("token_param", "max_tokens"), 400)
+    data = _post(cfg.get("base_url", "https://api.anthropic.com/v1").rstrip("/") + "/messages", body,
+                 {"Content-Type": "application/json", "x-api-key": os.environ[cfg["api_key_env"]],
+                  "anthropic-version": "2023-06-01"}, cfg.get("timeout", 120))
+    text = "".join(b.get("text", "") for b in data["content"] if b.get("type") == "text")
+    if not text:
+        raise RuntimeError(f"빈 응답(stop_reason={data.get('stop_reason')})")
+    return text, data.get("model", cfg["model"])
 
 
 def _rng(*parts):
