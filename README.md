@@ -66,6 +66,16 @@ python3 src/score.py --results outputs/pilot_v2/results.jsonl
 - 같은 메시지는 `call_cache.jsonl`에서 재사용한다. 캐시 키는 모델 이름과 메시지 전체라서, 프롬프트를 고치면 자동으로 새로 호출한다.
 - 결과 단위마다 `prompt_version`, `data_sha`(데이터 파일 해시), 실제 응답한 모델 이름을 기록한다. 라벨을 확정해 CSV를 바꾸면 `data_sha`가 달라지므로 새 `--out`으로 실행한다.
 
+### 모델 설정(`models.json`)
+
+`models.example.json`을 `models.json`으로 복사하고 모델 ID를 넣는다. Gemini는 OpenAI 호환 주소로 호출한다.
+
+- `temperature`를 지원하지 않는 추론형 모델은 `"temperature": null`로 두면 보내지 않는다.
+- 최신 OpenAI 모델은 `"token_param": "max_completion_tokens"`를 쓴다. 옛 모델에서 오류가 나면 이 줄을 지운다.
+- 공급자별 추가 인자는 `"extra": {...}`에 넣는다(예: `{"reasoning_effort": "low"}`).
+- 추론에 토큰을 다 써서 답이 비면 실패로 처리하고 다시 시도한다. 계속 비면 `max_tokens`를 늘린다.
+- 서버가 400 등 오류를 주면 오류 내용을 그대로 출력한다.
+
 ## 규모
 
 | 단위 | 값 |
