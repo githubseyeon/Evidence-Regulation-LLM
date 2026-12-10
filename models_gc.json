@@ -1,0 +1,9 @@
+[
+  {"name": "gpt", "backend": "openai_compat", "base_url": "https://api.openai.com/v1",
+   "model": "gpt-6.2-sol", "api_key_env": "OPENAI_API_KEY",
+   "temperature": null, "token_param": "max_completion_tokens", "max_tokens": 4000,
+   "extra": {"reasoning_effort": "low"}},
+  {"name": "claude", "backend": "anthropic",
+   "model": "claude-sonnet-5-5", "api_key_env": "ANTHROPIC_API_KEY",
+   "temperature": null, "max_tokens": 4000}
+]

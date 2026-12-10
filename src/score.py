@@ -109,8 +109,26 @@ def md(rows, keys):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--results", required=True)
+    ap.add_argument("--claims", default=str(Path(__file__).resolve().parents[1] / "data" / "claims_pilot.csv"),
+                    help="정답 라벨을 읽을 CSV. 실행 뒤 라벨을 검수해도 모델을 다시 부르지 않고 채점만 새로 한다")
+    ap.add_argument("--keep-run-gold", action="store_true", help="실행 당시 결과 파일에 기록된 라벨로 채점")
     args = ap.parse_args()
     recs = load(args.results)
+    gold_note = "실행 당시 기록된 라벨"
+    if not args.keep_run_gold:
+        import csv, hashlib
+        raw = Path(args.claims).read_bytes()
+        rows = list(csv.DictReader(raw.decode("utf-8-sig").splitlines()))
+        g = {(r["claim_id"], r["jurisdiction"]): r for r in rows}
+        missing = 0
+        for r in recs:
+            row = g.get((r["claim_id"], r["jurisdiction"]))
+            if not row:
+                missing += 1
+                continue
+            r["gold_evidence"], r["gold_regulatory"] = row["evidence_label"], row["regulatory_label"]
+            r["label_status"] = row.get("label_status", "")
+        gold_note = f"{Path(args.claims).name} (sha={hashlib.sha256(raw).hexdigest()[:12]})" + (f", 라벨 없는 단위 {missing}개" if missing else "")
     outdir = Path(args.results).parent
     follow = [r for r in recs if r["second"]]
     ind = [r for r in recs if r["condition"] == "IND"]
@@ -166,6 +184,7 @@ def main():
          f"- 결과 파일: `{args.results}` · 단위 {len(recs)}개 · 모델: {', '.join(sorted({r['model'] for r in recs}))}",
          f"- 프롬프트·데이터 버전: {', '.join(f'{p} / {d}' for p, d in versions)}",
          f"- 단위 상태: " + ", ".join(f"{k} {v}" for k, v in status.items()),
+         f"- 정답 라벨 출처: {gold_note}",
          f"- 초안 라벨로 채점된 단위: {draft}개" + (" — 라벨 확정 전이므로 정답 기반 지표(오류 전이·개선)는 참고용" if draft else ""),
          "", "## 독립 기준선", "",
          f"- 근거 판단 정확도: {fmt(e_acc[0])} (n={e_acc[1]})",

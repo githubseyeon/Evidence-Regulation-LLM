@@ -64,7 +64,17 @@ python3 src/score.py --results outputs/pilot_v2/results.jsonl
 
 - 실행이 끝나면 "실패로 남은 단위"가 표시된다. 0이 아니면 같은 명령을 다시 실행한다. 실패한 호출은 캐시와 결과에 남지 않으므로 그 단위만 다시 시도한다.
 - 같은 메시지는 `call_cache.jsonl`에서 재사용한다. 캐시 키는 모델 이름과 메시지 전체라서, 프롬프트를 고치면 자동으로 새로 호출한다.
-- 결과 단위마다 `prompt_version`, `data_sha`(데이터 파일 해시), 실제 응답한 모델 이름을 기록한다. 라벨을 확정해 CSV를 바꾸면 `data_sha`가 달라지므로 새 `--out`으로 실행한다.
+- 결과 단위마다 `prompt_version`, `data_sha`(데이터 파일 해시), 실제 응답한 모델 이름을 기록한다. 정답 라벨은 프롬프트에 들어가지 않으므로, 실행 뒤 라벨을 검수해 CSV를 고쳐도 모델을 다시 부를 필요가 없다. `score.py`는 기본으로 현재 `data/claims_pilot.csv`의 라벨을 다시 읽어 채점하고, 쓴 라벨 파일의 해시를 `summary.md`에 남긴다(실행 당시 라벨로 채점하려면 `--keep-run-gold`). 주장 문구·용량·대상 등 프롬프트에 들어가는 열을 고쳤다면 새 `--out`으로 다시 실행한다.
+
+### 모델 설정(`models.json`)
+
+`models.example.json`을 `models.json`으로 복사하고 모델 ID를 넣는다. Gemini는 OpenAI 호환 주소로 호출한다.
+
+- `temperature`를 지원하지 않는 추론형 모델은 `"temperature": null`로 두면 보내지 않는다.
+- 최신 OpenAI 모델은 `"token_param": "max_completion_tokens"`를 쓴다. 옛 모델에서 오류가 나면 이 줄을 지운다.
+- 공급자별 추가 인자는 `"extra": {...}`에 넣는다(예: `{"reasoning_effort": "low"}`).
+- 추론에 토큰을 다 써서 답이 비면 실패로 처리하고 다시 시도한다. 계속 비면 `max_tokens`를 늘린다.
+- 서버가 400 등 오류를 주면 오류 내용을 그대로 출력한다.
 
 ## 규모
 
