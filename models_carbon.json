@@ -1,0 +1,4 @@
+[{"name": "gemini", "backend": "openai_compat", "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+  "model": "gemini-4-carbon", "api_key_env": "GEMINI_API_KEY",
+  "temperature": null, "max_tokens": 4000, "timeout": 300,
+  "extra": {"reasoning_effort": "low"}}]

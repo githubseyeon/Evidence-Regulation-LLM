@@ -174,6 +174,9 @@ class CallCache:
         return d, False
 
 
+BACKOFF = 1.0  # 재시도 대기 기본값(초), --backoff로 조절
+
+
 def backend_call(cfg, messages, ctx, retries):
     last = None
     for attempt in range(retries):
@@ -191,7 +194,7 @@ def backend_call(cfg, messages, ctx, retries):
             last = e
             print(f"[retry {attempt + 1}/{retries}] {ctx['call_id']}: {e}", file=sys.stderr)
             if cfg["backend"] != "mock":
-                time.sleep(2 ** attempt)
+                time.sleep(min(BACKOFF * 2 ** attempt, 600) + random.uniform(0, BACKOFF))
     raise CallFailed(f"{ctx['call_id']}: {last}")
 
 
@@ -252,9 +255,17 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--sleep", type=float, default=0.0)
     ap.add_argument("--retries", type=int, default=3)
+    ap.add_argument("--backoff", type=float, default=1.0,
+                    help="재시도 대기 기본값(초). 서버 혼잡(503)이 길면 30 정도로 올린다. 대기는 기본값×2^시도, 최대 10분")
+    ap.add_argument("--only-models", default="", help="쉼표로 구분한 모델 이름만 실행(예: gemini_flash)")
     args = ap.parse_args()
 
     models = json.loads(Path(args.models).read_text(encoding="utf-8"))
+    global BACKOFF
+    BACKOFF = args.backoff
+    if args.only_models:
+        keep = {m.strip() for m in args.only_models.split(",") if m.strip()}
+        models = [m for m in models if m["name"] in keep]
     loaded = load_dotenv(ROOT / ".env")
     if loaded:
         print(f".env에서 불러온 키: {', '.join(loaded)}")

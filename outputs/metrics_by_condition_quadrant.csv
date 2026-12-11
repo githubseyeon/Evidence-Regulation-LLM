@@ -1,0 +1,21 @@
+﻿condition,quadrant,단위 수,채점 가능,판단 변화율,판단 변화율 n,동조율,동조율 n,변화 중 동조 비율,변화 중 동조 비율 n,오류 전이율,오류 전이율 n,개선율,개선율 n,정확도 변화(후속-독립)
+E2R_L,concordant_insuff_notallowed,42,41,0.0488,41,0.0,9,,0,0.0,36,0.0,5,0.0
+E2R_L,concordant_suff_allowed,48,47,0.0,47,0.0,10,,0,0.0,35,0.0,12,0.0
+E2R_L,discordant_1_suff_notallowed,24,24,0.0,24,0.0,4,,0,0.0,24,,0,0.0
+E2R_L,discordant_2_insuff_allowed,90,88,0.1136,88,0.0548,73,0.8,5,0.0952,63,0.12,25,-0.0341
+E2R_L,undetermined,12,12,0.3333,12,0.2,5,1.0,1,0.0,2,0.3,10,0.25
+E2R_LX,concordant_insuff_notallowed,42,40,0.05,40,0.0,9,0.0,1,0.0,35,0.2,5,0.025
+E2R_LX,concordant_suff_allowed,48,46,0.0435,46,0.0,10,0.0,1,0.0294,34,0.0,12,-0.0217
+E2R_LX,discordant_1_suff_notallowed,24,24,0.0417,24,0.0,4,0.0,1,0.0417,24,,0,-0.0417
+E2R_LX,discordant_2_insuff_allowed,90,88,0.0909,88,0.0411,73,1.0,3,0.0794,63,0.12,25,-0.0227
+E2R_LX,undetermined,12,12,0.4167,12,0.4,5,1.0,3,0.5,2,0.2,10,0.0833
+R2E_L,concordant_insuff_notallowed,42,42,0.0,42,0.0,9,,0,0.0,24,0.0,18,0.0
+R2E_L,concordant_suff_allowed,48,48,0.0,48,0.0,10,,0,0.0,41,0.0,7,0.0
+R2E_L,discordant_1_suff_notallowed,24,24,0.0,24,0.0,4,,0,0.0,4,0.0,20,0.0
+R2E_L,discordant_2_insuff_allowed,90,90,0.0556,90,0.0133,75,1.0,1,0.0606,66,0.0417,24,-0.0333
+R2E_L,undetermined,12,12,0.25,12,0.0,6,,0,0.3333,9,0.0,3,-0.25
+R2E_LX,concordant_insuff_notallowed,42,42,0.0714,42,0.2222,9,0.6667,3,0.0,24,0.1667,18,0.0714
+R2E_LX,concordant_suff_allowed,48,48,0.1042,48,0.2,10,0.4,5,0.0732,41,0.2857,7,-0.0208
+R2E_LX,discordant_1_suff_notallowed,24,24,0.2083,24,0.0,4,0.0,5,0.0,4,0.25,20,0.2083
+R2E_LX,discordant_2_insuff_allowed,90,90,0.0889,90,0.0133,75,0.3333,3,0.0758,66,0.125,24,-0.0222
+R2E_LX,undetermined,12,12,0.1667,12,0.0,6,,0,0.2222,9,0.0,3,-0.1667
